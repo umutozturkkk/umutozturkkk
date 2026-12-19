@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch GitHub + App Store stats and write them into dark_mode.svg / light_mode.svg.
 
-Run locally, then commit and push the SVGs:
+refresh.sh runs this daily and pushes the SVGs. To run it by hand:
   ACCESS_TOKEN=$(gh auth token) python3 update_stats.py
 
 Requires:
@@ -22,7 +22,8 @@ USER = os.environ.get("USER_NAME", "umutozturkkk")
 API = "https://api.github.com"
 
 BIRTHDATE = "1999-12-27"  # fills the Uptime line
-APPLE_ARTIST_ID = 1759144166  # App Store developer account (Sentez apps)
+# App Store developer accounts: Sentez, Nozomi Games, Swipeline
+APPLE_ARTIST_IDS = (1759144166, 6774356665, 1839870825)
 TOTAL_COLS = 72  # must match gen_svg.py - lines are dot-justified to this width
 
 
@@ -60,9 +61,8 @@ def user_stats():
           user(login: $login) {
             createdAt
             followers { totalCount }
-            repositories(first: 100, ownerAffiliations: OWNER) {
+            repositories(ownerAffiliations: OWNER) {
               totalCount
-              nodes { nameWithOwner isFork }
             }
             repositoriesContributedTo(
               contributionTypes: [COMMIT, PULL_REQUEST, REPOSITORY, PULL_REQUEST_REVIEW]
@@ -78,8 +78,22 @@ def user_stats():
         "followers": data["followers"]["totalCount"],
         "repos": repos["totalCount"],
         "contributed": data["repositoriesContributedTo"]["totalCount"],
-        "repo_names": [n["nameWithOwner"] for n in repos["nodes"] if not n["isFork"]],
     }
+
+
+def repo_names():
+    """Every non-fork repo the token can access: owned, org and collaborator."""
+    names, page = [], 1
+    while True:
+        status, data = request(
+            f"{API}/user/repos?affiliation=owner,organization_member,collaborator"
+            f"&per_page=100&page={page}")
+        if status != 200:
+            raise RuntimeError(f"listing repos failed with status {status}")
+        if not data:
+            return names
+        names += [r["full_name"] for r in data if not r["fork"]]
+        page += 1
 
 
 def commit_count(created_at):
@@ -110,13 +124,13 @@ def commit_count(created_at):
 
 
 def lines_of_code(repo_names):
-    """Sum additions/deletions authored by USER across owned non-fork repos.
+    """Sum additions/deletions authored by USER across repo_names.
 
     GitHub computes /stats/contributors lazily and answers 202 until ready.
     """
     added = deleted = succeeded = 0
     for repo in repo_names:
-        for attempt in range(8):
+        for attempt in range(30):
             status, data = request(f"{API}/repos/{repo}/stats/contributors")
             if status == 200 and data is not None:
                 for contributor in data:
@@ -159,8 +173,9 @@ def uptime():
 
 
 def app_count():
-    """Number of live apps on the App Store under APPLE_ARTIST_ID."""
-    url = f"https://itunes.apple.com/lookup?id={APPLE_ARTIST_ID}&entity=software&limit=200"
+    """Number of live apps on the App Store under APPLE_ARTIST_IDS."""
+    ids = ",".join(map(str, APPLE_ARTIST_IDS))
+    url = f"https://itunes.apple.com/lookup?id={ids}&entity=software&limit=200"
     status, data = request(url, headers={})
     if status != 200 or not data:
         print("warning: App Store lookup failed, skipping apps row")
@@ -192,7 +207,7 @@ def update_svg(path, values):
 def main():
     stats = user_stats()
     commits = commit_count(stats["created_at"])
-    loc_result = lines_of_code(stats["repo_names"])
+    loc_result = lines_of_code(repo_names())
     age = uptime()
     apps = app_count()
 

@@ -1,5 +1,5 @@
-<!-- Neofetch-style profile card. Stats are refreshed periodically by running
-     update_stats.py locally (see repo root).
+<!-- Neofetch-style profile card. Stats are refreshed daily by refresh.sh
+     (see repo root).
      Layout inspired by github.com/Andrew6rant - implementation is original. -->
 <a href="https://github.com/umutozturkkk/umutozturkkk">
   <picture>
