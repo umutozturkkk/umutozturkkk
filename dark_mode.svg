@@ -53,7 +53,7 @@ text, tspan {white-space: pre;}
 </text>
 <text x="344" y="40" fill="#c9d1d9">
 <tspan x="344" y="40">umut@ozturk ————————————————————————————————————————————————————————————</tspan>
-<tspan x="344" y="60" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan id="age_dots" class="cc"> ................................. </tspan><tspan id="age_data" class="value">26 years, 11 months, 22 days</tspan>
+<tspan x="344" y="60" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan id="age_dots" class="cc"> ................................. </tspan><tspan id="age_data" class="value">26 years, 11 months, 23 days</tspan>
 <tspan x="344" y="80" class="cc">. </tspan><tspan class="key">Company</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">Sentez | AI-driven Portfolio Company</tspan>
 <tspan x="344" y="100" class="cc">. </tspan><tspan class="key">Focus</tspan>:<tspan class="cc"> ...................... </tspan><tspan class="value">AI-powered mobile apps, and mobile games</tspan>
 <tspan x="344" y="120" class="cc">. </tspan><tspan class="key">Apps</tspan>:<tspan id="apps_dots" class="cc"> ....................................... </tspan><tspan id="apps_data" class="value">27 live on the App Store</tspan>
