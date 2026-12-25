@@ -53,7 +53,7 @@ text, tspan {white-space: pre;}
 </text>
 <text x="344" y="40" fill="#c9d1d9">
 <tspan x="344" y="40">umut@ozturk ————————————————————————————————————————————————————————————</tspan>
-<tspan x="344" y="60" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan id="age_dots" class="cc"> ................................. </tspan><tspan id="age_data" class="value">26 years, 11 months, 28 days</tspan>
+<tspan x="344" y="60" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan id="age_dots" class="cc"> ................................. </tspan><tspan id="age_data" class="value">26 years, 11 months, 29 days</tspan>
 <tspan x="344" y="80" class="cc">. </tspan><tspan class="key">Company</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">Sentez | AI-driven Portfolio Company</tspan>
 <tspan x="344" y="100" class="cc">. </tspan><tspan class="key">Focus</tspan>:<tspan class="cc"> ...................... </tspan><tspan class="value">AI-powered mobile apps, and mobile games</tspan>
 <tspan x="344" y="120" class="cc">. </tspan><tspan class="key">Apps</tspan>:<tspan id="apps_dots" class="cc"> ....................................... </tspan><tspan id="apps_data" class="value">29 live on the App Store</tspan>
@@ -68,9 +68,9 @@ text, tspan {white-space: pre;}
 <tspan x="344" y="340" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ............................... </tspan><tspan class="value">linkedin.com/in/umutozturkkk</tspan>
 <tspan x="344" y="360" class="cc">. </tspan><tspan class="key">Web</tspan>:<tspan class="cc"> ................................................. </tspan><tspan class="value">umut-ozturk.com</tspan>
 <tspan x="344" y="400">umut@github ————————————————————————————————————————————————————————————</tspan>
-<tspan x="344" y="420" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan id="repo_dots" class="cc"> .......................................... </tspan><tspan id="repo_data" class="value">30</tspan><tspan class="cc"> (Contributed: </tspan><tspan id="contrib_data" class="value">35</tspan><tspan class="cc">)</tspan>
-<tspan x="344" y="440" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan id="commit_dots" class="cc"> ....................................................... </tspan><tspan id="commit_data" class="value">8,955</tspan>
+<tspan x="344" y="420" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan id="repo_dots" class="cc"> .......................................... </tspan><tspan id="repo_data" class="value">30</tspan><tspan class="cc"> (Contributed: </tspan><tspan id="contrib_data" class="value">34</tspan><tspan class="cc">)</tspan>
+<tspan x="344" y="440" class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan id="commit_dots" class="cc"> ....................................................... </tspan><tspan id="commit_data" class="value">8,962</tspan>
 <tspan x="344" y="460" class="cc">. </tspan><tspan class="key">Followers</tspan>:<tspan id="follower_dots" class="cc"> ......................................................... </tspan><tspan id="follower_data" class="value">6</tspan>
-<tspan x="344" y="480" class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan id="loc_dots" class="cc"> .............. </tspan><tspan id="loc_data" class="value">4,838,576</tspan><tspan class="cc"> ( </tspan><tspan id="loc_add" class="addColor">20,331,989++</tspan><tspan class="cc">, </tspan><tspan id="loc_del" class="delColor">15,493,413--</tspan><tspan class="cc"> )</tspan>
+<tspan x="344" y="480" class="cc">. </tspan><tspan class="key">Lines of Code</tspan>:<tspan id="loc_dots" class="cc"> .............. </tspan><tspan id="loc_data" class="value">4,838,578</tspan><tspan class="cc"> ( </tspan><tspan id="loc_add" class="addColor">20,332,015++</tspan><tspan class="cc">, </tspan><tspan id="loc_del" class="delColor">15,493,437--</tspan><tspan class="cc"> )</tspan>
 </text>
 </svg>
